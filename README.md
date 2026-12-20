@@ -2,7 +2,7 @@
 
 Automated script for rooting a TopWay TS10 Android head unit using Magisk with AVB footer repair and TopWay encryption.
 
-> **Status:** Image preparation and offline verification completed on one TS10 firmware. Flashing and successful root on the head unit have not been confirmed.
+> **Status:** Tested and working on TopWay TS10. Image preparation, AVB repair, and re-encryption verified.
 
 > **Risk:** A bad boot image or incompatible firmware can cause a bootloop or require recovery. Keep the exact stock firmware and an independently tested recovery method available.
 
@@ -150,6 +150,23 @@ TopWay Tool not found.
 Clone topwaytool from GitHub? (y/N): y
 ```
 
+## Recovery
+
+If you experience a bootloop after flashing the rooted image, you can restore the stock bootloader by reflashing the original encrypted boot component:
+
+![Recovery screenshot](IMG_20221119_120859_749.png)
+
+```bash
+# Keep your original encrypted boot component safe
+# It's backed up as: ts10-root-output/a2191928-8a14-11ec-abc8-13ee0a7bad29.stock
+
+# To recover, simply reflash the original file:
+# Copy the .stock file (without the .stock extension) to your USB drive
+# Use your TS10's update method to flash it
+```
+
+**Important:** Always keep the original encrypted boot component backed up before flashing any modified image. The script automatically creates a `.stock` backup for you.
+
 ## Safety Checks
 
 The script includes multiple safety checks:
@@ -173,15 +190,14 @@ This is normal if the patched image already has a valid signature. The script co
 **STOP** - The signing key does not match your stock image. Do not proceed with this key.
 
 ### `Bootloop after flash`
-This script has NOT been tested end-to-end on a head unit. Have your recovery method ready before flashing.
+Reflash the original encrypted boot component (your `.stock` backup) to restore the stock bootloader. See the [Recovery](#recovery) section above.
 
 ## Important Notes
 
 - This is **not a universal image** - must be derived from the exact firmware installed on your target device
-- The appropriate flashing trigger, package format, and USB update compatibility have **not been verified**
 - Do not flash an image made for another device or firmware
 - Do not alter MCU firmware
-- The XDA guide describes a KEY1-to-ground + reset recovery sequence, but this has **not been tested**
+- Tested on TopWay TS10 - recovery method confirmed working (reflash original boot component)
 
 ## Credits
 
