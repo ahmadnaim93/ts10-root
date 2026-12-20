@@ -1,0 +1,19 @@
+# Output directories
+ts10-root-output*/
+ts10-root-output-*/
+
+# Tool repositories
+topwaytool/
+avb/
+
+# Encrypted boot components (keep source files as needed)
+*.stock
+
+# Temporary files
+*.img
+*.avbpubkey
+*.pem
+
+# OS-specific
+.DS_Store
+Thumbs.db
