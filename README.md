@@ -183,6 +183,15 @@ This script has NOT been tested end-to-end on a head unit. Have your recovery me
 - Do not alter MCU firmware
 - The XDA guide describes a KEY1-to-ground + reset recovery sequence, but this has **not been tested**
 
+## Credits
+
+This script is based on research and methods shared by the XDA community:
+
+- **[CarelMinnaar](https://xdaforums.com/t/ts10-firmware-image-was-impossible-to-root.4276405/#post-89943467)** - Original TopWay boot component decryption method and firmware image rooting approach
+- **[XDA Community](https://xdaforums.com/t/ts10-firmware-image-was-impossible-to-root.4276405/page-2#post-90814485)** - AVB footer repair findings and additional troubleshooting insights
+
+Special thanks to the XDA community for making TS10 rooting possible through collaborative reverse engineering.
+
 ## References
 
 - [XDA: TS10 firmware image rooting discussion](https://xdaforums.com/t/ts10-firmware-image-was-impossible-to-root.4276405/)
